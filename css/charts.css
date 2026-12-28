@@ -1,0 +1,8 @@
+.graficos-grid canvas {
+  width: 100% !important;
+  height: 240px !important;
+}
+
+#chart-evolucao-exame, #chart-benchmark {
+  max-height: 280px;
+}

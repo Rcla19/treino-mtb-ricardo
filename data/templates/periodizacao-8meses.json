@@ -1,0 +1,39 @@
+{
+  "fases": [
+    { "id": 1, "nome": "Base e Adaptação Estrutural", "semanaInicio": 1, "semanaFim": 8, "ciclo": "3:1",
+      "focoBike": "Base Aeróbica Z2, volume leve, cadência variada, sem intervalados intensos",
+      "focoAcademia": "Adaptação: 3x12-15 rep, RPE 6-7" },
+    { "id": 2, "nome": "Força Máxima e Construção", "semanaInicio": 9, "semanaFim": 16, "ciclo": "2:1",
+      "focoBike": "Modelo Polarizado (80/20)",
+      "focoAcademia": "Força máxima e unilateral: 3-4x6-8 rep, RPE 8" },
+    { "id": 3, "nome": "Resistência Específica e Durabilidade", "semanaInicio": 17, "semanaFim": 26, "ciclo": "2:1",
+      "focoBike": "Modelo Piramidal / Sweet Spot",
+      "focoAcademia": "Manutenção/potência: 2-3x8-10 rep" },
+    { "id": 4, "nome": "Pico, Polimento e Tapering", "semanaInicio": 27, "semanaFim": 32, "ciclo": null,
+      "focoBike": "Redução de volume (20%-40% nas 2 últimas semanas), estímulos curtos de ativação",
+      "focoAcademia": "Leve / mobilidade" }
+  ],
+  "microcicloPadrao": {
+    "segunda": { "tipo": "descanso_mobilidade", "label": "Descanso + Mobilidade (20-30 min)" },
+    "terca": { "tipo": "academia", "label": "Academia (Inferiores + Core)" },
+    "quarta": { "tipo": "bike_qualidade", "label": "Bike - Intervalados / Qualidade" },
+    "quinta": { "tipo": "academia_giro", "label": "Academia (Superiores + Core) + Giro leve Z2 (30-40 min)" },
+    "sexta": { "tipo": "off_recuperacao", "label": "Off ou Recuperação Ativa (Z1)" },
+    "sabado": { "tipo": "longao", "label": "Longão de MTB (Endurance, Altimetria, Gut Training)" },
+    "domingo": { "tipo": "regeneracao", "label": "Giro de Regeneração leve (Z1/Z2) ou Caminhada/Descanso" }
+  },
+  "quartaFeiraPorFase": {
+    "1": { "tipo": "volume_leve", "label": "Volume leve, cadência variada, sem intervalados intensos" },
+    "2_par": { "tipo": "sfr_big_gear", "label": "Força-Resistência em baixa cadência (SFR/Big Gear): 4-5x4min Z3alto/Z4baixo, 55-65 RPM" },
+    "2_impar": { "tipo": "vo2max", "label": "Intervalado VO2máx: 5-6x2min Z5, 85-95 RPM" },
+    "3": { "tipo": "sweet_spot", "label": "Sweet Spot: 2-3x15-20min Z3alto/Z4baixo" },
+    "4": { "tipo": "ativacao_curta", "label": "Ativação curta: 3x5min Z4 ou 4x1min rápido" }
+  },
+  "sabadoPorFase": {
+    "1": { "tipo": "longao_leve", "label": "Longão leve, foco técnico e adaptação" },
+    "2": { "tipo": "longao_moderado", "label": "Longão moderado com trechos de força-resistência" },
+    "3": { "tipo": "longao_progressivo", "label": "Longão progressivo (4h a 6h+) com fadiga na última hora: 2x10min Z3 firme" },
+    "4": { "tipo": "longao_reduzido", "label": "Longão reduzido ou ativação, conforme tapering" }
+  },
+  "taperingSemanasFinais": { "semanas": [31, 32], "reducaoVolumePercentMin": 20, "reducaoVolumePercentMax": 40 }
+}

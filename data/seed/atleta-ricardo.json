@@ -1,0 +1,15 @@
+{
+  "nome": "Ricardo Almeida",
+  "nascimento": "1956-04-19",
+  "altura": 1.72,
+  "pesoInicial": null,
+  "pesoMeta": null,
+  "objetivoTitulo": "Caminho da Fé",
+  "objetivoData": "2027-09-01",
+  "equipamentos": [
+    { "tipo": "ciclocomputador", "modelo": "Garmin Edge 840 Solar" },
+    { "tipo": "relogio_fc", "modelo": "Garmin Vivoactive 3", "uso": "sensor de FC via ANT+ (Transmitir FC)" }
+  ],
+  "cicloCarga": { "fase1": "3:1", "fase2": "2:1", "fase3": "2:1" },
+  "dataInicioPrograma": "2026-12-22"
+}

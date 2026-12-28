@@ -1,0 +1,5 @@
+{
+  "descricao": "Curva de perda de peso em 8 meses, como fração acumulada da perda total planejada (pesoInicial - pesoMeta), definida na Anamnese. Perda mais acentuada no início, desacelerando perto da meta.",
+  "duracaoMeses": 8,
+  "fracoesAcumuladas": [0.15, 0.30, 0.45, 0.60, 0.72, 0.85, 0.95, 1.00]
+}

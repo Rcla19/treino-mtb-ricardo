@@ -1,0 +1,99 @@
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 16px;
+}
+
+.btn {
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-weight: 600;
+  border: 1px solid var(--borda);
+  background: var(--bg-elevado);
+  color: var(--texto);
+}
+.btn-primary { background: var(--acento); border-color: var(--acento); color: #fff; }
+.btn-secundario { background: transparent; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.status-msg { font-size: 13px; color: var(--acento-2); margin-left: 8px; }
+.hint { font-size: 12px; color: var(--texto-sub); margin: 4px 0; }
+
+.selo {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.selo-verde { background: rgba(79,247,157,0.15); color: var(--acento-2); }
+.selo-amarelo { background: rgba(247,178,79,0.15); color: var(--alerta-amarelo); }
+.selo-vermelho { background: rgba(247,79,106,0.15); color: var(--alerta-vermelho); }
+
+.alerta-amarelo {
+  background: rgba(247,178,79,0.12);
+  border: 1px solid rgba(247,178,79,0.4);
+  color: var(--alerta-amarelo);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.alertas-validade, .legenda-fases { display: flex; flex-wrap: wrap; gap: 8px; }
+.legenda-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--texto-sub); }
+.legenda-item i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.kpi-label { font-size: 12px; color: var(--texto-sub); text-transform: uppercase; letter-spacing: 0.03em; }
+.kpi-valor { font-size: 20px; font-weight: 700; }
+.kpi-sub { font-size: 12px; color: var(--acento); }
+
+.tabela-simples, .tabela-exame, .tabela-periodizacao { font-size: 13px; }
+.tabela-periodizacao-wrap { overflow-x: auto; }
+.tabela-periodizacao input { width: 100%; min-width: 60px; }
+.input-obs { min-width: 140px !important; }
+
+.linha-duplicata { opacity: 0.55; }
+.linha-baseline { font-weight: 700; }
+
+.termometro {
+  position: relative;
+  width: 120px;
+  height: 10px;
+  background: linear-gradient(90deg, var(--alerta-vermelho), var(--alerta-amarelo), var(--acento-2), var(--alerta-amarelo), var(--alerta-vermelho));
+  border-radius: 999px;
+  opacity: 0.35;
+}
+.termometro-faixa {
+  position: absolute; top: -3px; height: 16px;
+  background: rgba(79,247,157,0.25);
+  border-radius: 4px;
+}
+.termometro-ponteiro {
+  position: absolute; top: -4px; width: 3px; height: 18px;
+  background: var(--texto);
+  transform: translateX(-50%);
+}
+.termometro-normal { background: var(--acento-2); }
+.termometro-baixo { background: var(--acento); }
+.termometro-elevado { background: var(--alerta-vermelho); }
+
+.exame-item { border-bottom: 1px solid var(--borda); padding: 8px 0; }
+.exame-item summary { cursor: pointer; font-weight: 600; }
+
+.kpis-benchmark { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 12px; }
+.kpis-benchmark div { display: flex; flex-direction: column; align-items: center; min-width: 90px; }
+.kpis-benchmark strong { font-size: 18px; }
+.kpis-benchmark span { font-size: 11px; color: var(--texto-sub); }
+
+#texto-colado { width: 100%; margin: 8px 0; }
