@@ -1,6 +1,6 @@
 import { dbGetAllByIndex } from '../core/db.js';
 import { state } from '../core/state.js';
-import { formatDateBR, numeroBR } from '../core/utils.js';
+import { formatDateBR, numeroBR, escapeHtml } from '../core/utils.js';
 
 function getWhiteLabel() {
   return JSON.parse(localStorage.getItem('whiteLabelConfig') || '{}');
@@ -31,7 +31,7 @@ export async function gerarRelatorio() {
   <html lang="pt-BR">
   <head>
     <meta charset="UTF-8">
-    <title>Relatório — ${athlete?.nome || 'Atleta'}</title>
+    <title>Relatório — ${escapeHtml(athlete?.nome || 'Atleta')}</title>
     <style>
       body { font-family: Arial, sans-serif; color: #111; padding: 32px; }
       h1 { font-size: 20px; border-bottom: 2px solid #333; padding-bottom: 8px; }
@@ -46,10 +46,10 @@ export async function gerarRelatorio() {
   </head>
   <body>
     <div class="cabecalho">
-      <div><h1>Relatório de Acompanhamento — ${athlete?.nome || ''}</h1></div>
-      <div>${wl.nomeTreinador ? `<strong>${wl.nomeTreinador}</strong><br>${wl.cref || ''}` : ''}</div>
+      <div><h1>Relatório de Acompanhamento — ${escapeHtml(athlete?.nome || '')}</h1></div>
+      <div>${wl.nomeTreinador ? `<strong>${escapeHtml(wl.nomeTreinador)}</strong><br>${escapeHtml(wl.cref || '')}` : ''}</div>
     </div>
-    <p>Objetivo: ${athlete?.objetivoTitulo || '—'} (${athlete?.objetivoData ? formatDateBR(athlete.objetivoData) : '—'})</p>
+    <p>Objetivo: ${escapeHtml(athlete?.objetivoTitulo || '—')} (${athlete?.objetivoData ? formatDateBR(athlete.objetivoData) : '—'})</p>
 
     <h2>Resumo de Saúde</h2>
     <table>
@@ -65,11 +65,11 @@ export async function gerarRelatorio() {
       <p>Coleta em ${formatDateBR(ultimoExame.dataColeta)}</p>
       <table>
         <tr><th>Marcador</th><th>Valor</th><th>Referência</th></tr>
-        ${ultimoExame.marcadores.map((m) => `<tr><td>${m.nome}</td><td>${numeroBR(m.valor, 2)} ${m.unidade}</td><td>${m.referenciaLaudo || '—'}</td></tr>`).join('')}
+        ${ultimoExame.marcadores.map((m) => `<tr><td>${escapeHtml(m.nome)}</td><td>${numeroBR(m.valor, 2)} ${escapeHtml(m.unidade)}</td><td>${escapeHtml(m.referenciaLaudo || '—')}</td></tr>`).join('')}
       </table>` : '<p>Nenhum exame registrado.</p>'}
 
     <h2>Trecho de Referência (Benchmark)</h2>
-    ${bm ? `<p>${bm.nome} — ${bm.distanciaKm} km / ${bm.elevacaoM} m. Baseline: ${bm.baseline.tempoMin} min (${formatDateBR(bm.baseline.data)}). Repetições registradas: ${bm.repeticoes.length}.</p>` : '<p>Sem benchmark cadastrado.</p>'}
+    ${bm ? `<p>${escapeHtml(bm.nome)} — ${bm.distanciaKm} km / ${bm.elevacaoM} m. Baseline: ${bm.baseline.tempoMin} min (${formatDateBR(bm.baseline.data)}). Repetições registradas: ${bm.repeticoes.length}.</p>` : '<p>Sem benchmark cadastrado.</p>'}
 
     <h2>Aderência / Volume</h2>
     <div class="kpis">

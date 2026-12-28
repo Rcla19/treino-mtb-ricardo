@@ -1,6 +1,6 @@
 import { dbGetAllByIndex, dbAdd } from '../core/db.js';
 import { state } from '../core/state.js';
-import { formatDateBR, numeroBR } from '../core/utils.js';
+import { formatDateBR, numeroBR, escapeHtml } from '../core/utils.js';
 
 let marcadoresDict = null;
 async function getDicionario() {
@@ -87,10 +87,10 @@ async function parsePdfParaMarcadores(file) {
 function linhaTabela(m, idx) {
   return `
     <tr data-idx="${idx}">
-      <td>${m.nome}</td>
-      <td><input type="number" step="0.01" class="input-valor" value="${m.valor}"></td>
-      <td><input type="text" class="input-unidade" value="${m.unidade}"></td>
-      <td><input type="text" class="input-referencia" value="${m.referenciaLaudo}"></td>
+      <td>${escapeHtml(m.nome)}</td>
+      <td><input type="number" step="0.01" class="input-valor" value="${escapeHtml(m.valor)}"></td>
+      <td><input type="text" class="input-unidade" value="${escapeHtml(m.unidade)}"></td>
+      <td><input type="text" class="input-referencia" value="${escapeHtml(m.referenciaLaudo)}"></td>
       <td><button type="button" class="btn-remover-linha" title="Remover">&times;</button></td>
     </tr>`;
 }
@@ -141,9 +141,9 @@ export async function render(container) {
                 <tbody>
                   ${e.marcadores.map((m) => `
                     <tr>
-                      <td>${m.nome}</td>
-                      <td>${numeroBR(m.valor, 2)} ${m.unidade}</td>
-                      <td>${m.referenciaLaudo || '—'}</td>
+                      <td>${escapeHtml(m.nome)}</td>
+                      <td>${numeroBR(m.valor, 2)} ${escapeHtml(m.unidade)}</td>
+                      <td>${escapeHtml(m.referenciaLaudo || '—')}</td>
                       <td>${barraTermometro(m.valor, m.refMin, m.refMax)}</td>
                     </tr>`).join('')}
                 </tbody>
@@ -172,7 +172,7 @@ export async function render(container) {
       <form id="form-revisao-exame">
         <label class="campo">
           <span>Data da coleta</span>
-          <input type="date" id="data-coleta-exame" value="${resultado.dataColeta || ''}" required>
+          <input type="date" id="data-coleta-exame" value="${escapeHtml(resultado.dataColeta || '')}" required>
         </label>
         <table class="tabela-exame tabela-revisao">
           <thead><tr><th>Marcador</th><th>Valor</th><th>Unidade</th><th>Referência do laudo</th><th></th></tr></thead>
@@ -236,7 +236,7 @@ export async function render(container) {
       const resultado = await parsePdfParaMarcadores(file);
       montarAreaRevisao(resultado);
     } catch (e) {
-      container.querySelector('#area-revisao').innerHTML = `<p class="alerta-amarelo">${e.message}</p>`;
+      container.querySelector('#area-revisao').innerHTML = `<p class="alerta-amarelo">${escapeHtml(e.message)}</p>`;
     }
   });
 
@@ -267,7 +267,7 @@ export async function render(container) {
   exames.forEach((e) => e.marcadores.forEach((m) => idsPresentes.add(m.id)));
   selecao.innerHTML = [...idsPresentes].map((id) => {
     const marc = dicionario.find((d) => d.id === id);
-    return `<option value="${id}">${marc ? marc.nome : id}</option>`;
+    return `<option value="${escapeHtml(id)}">${escapeHtml(marc ? marc.nome : id)}</option>`;
   }).join('') || '<option value="">Sem dados ainda</option>';
 
   async function desenharEvolucao(marcadorId) {

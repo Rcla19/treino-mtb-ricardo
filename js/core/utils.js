@@ -90,3 +90,19 @@ export function resolverFcMax(fcMaxObtidaErgometrico, nascimentoISO) {
   if (nascimentoISO) return 220 - idade(nascimentoISO);
   return 220;
 }
+
+/**
+ * Escapa texto antes de inseri-lo em HTML (innerHTML), seja como conteúdo de
+ * tag ou como valor de atributo. Usar sempre que o texto vier de um campo
+ * livre (formulário, CSV/GPX importado, texto extraído de PDF), para evitar
+ * que ele seja interpretado como marcação/script em vez de texto puro.
+ */
+export function escapeHtml(valor) {
+  if (valor === null || valor === undefined) return '';
+  return String(valor)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}

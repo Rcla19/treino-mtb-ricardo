@@ -1,5 +1,6 @@
 import { dbGetAllByIndex, dbAdd, dbPut } from '../core/db.js';
 import { state } from '../core/state.js';
+import { escapeHtml } from '../core/utils.js';
 
 let templateCache = null;
 async function getTemplate() {
@@ -80,12 +81,12 @@ export async function render(container) {
             ${plano.semanas.map((s) => `
               <tr style="border-left: 4px solid ${CORES_FASE[s.faseId]}">
                 <td>${s.numero}</td>
-                <td>${s.faseNome}</td>
-                <td>${s.quarta.label}</td>
-                <td>${s.sabado.label}</td>
-                <td>${s.academia}</td>
-                <td><input type="number" step="0.5" class="input-horas" data-semana="${s.numero}" value="${s.horasPlanejadas ?? ''}"></td>
-                <td><input type="text" class="input-obs" data-semana="${s.numero}" value="${s.observacao || ''}" placeholder="Anotação livre..."></td>
+                <td>${escapeHtml(s.faseNome)}</td>
+                <td>${escapeHtml(s.quarta.label)}</td>
+                <td>${escapeHtml(s.sabado.label)}</td>
+                <td>${escapeHtml(s.academia)}</td>
+                <td><input type="number" step="0.5" class="input-horas" data-semana="${s.numero}" value="${escapeHtml(s.horasPlanejadas ?? '')}"></td>
+                <td><input type="text" class="input-obs" data-semana="${s.numero}" value="${escapeHtml(s.observacao || '')}" placeholder="Anotação livre..."></td>
               </tr>`).join('')}
           </tbody>
         </table>

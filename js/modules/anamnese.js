@@ -1,7 +1,7 @@
 import { dbGetAllByIndex, dbPut } from '../core/db.js';
 import { state, setState } from '../core/state.js';
 import { updateAthlete } from '../core/athlete.js';
-import { todayISO, diasEntre, formatDateBR } from '../core/utils.js';
+import { todayISO, diasEntre, formatDateBR, escapeHtml } from '../core/utils.js';
 
 export function seloValidade(dataISO) {
   if (!dataISO) return { cor: 'vermelho', texto: 'Sem registro' };
@@ -25,7 +25,7 @@ function campoTexto(id, label, value = '', type = 'text', extra = '') {
   return `
     <label class="campo">
       <span>${label}</span>
-      <input id="${id}" name="${id}" type="${type}" value="${value ?? ''}" ${extra}>
+      <input id="${id}" name="${id}" type="${type}" value="${escapeHtml(value ?? '')}" ${extra}>
     </label>`;
 }
 
@@ -33,7 +33,7 @@ function campoArea(id, label, value = '') {
   return `
     <label class="campo campo-full">
       <span>${label}</span>
-      <textarea id="${id}" name="${id}" rows="2">${value ?? ''}</textarea>
+      <textarea id="${id}" name="${id}" rows="2">${escapeHtml(value ?? '')}</textarea>
     </label>`;
 }
 

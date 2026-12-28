@@ -1,6 +1,6 @@
 import { dbGetAllByIndex, dbAdd, dbPut } from '../core/db.js';
 import { state } from '../core/state.js';
-import { formatDateBR, numeroBR } from '../core/utils.js';
+import { formatDateBR, numeroBR, escapeHtml } from '../core/utils.js';
 
 async function carregarOuCriarBenchmarkBase(athleteId) {
   const existentes = await dbGetAllByIndex('benchmarks', 'athleteId', athleteId);
@@ -30,7 +30,7 @@ export async function render(container) {
         <form id="form-nome-benchmark" class="form-grid">
           <label class="campo campo-full">
             <span>Nome do trecho</span>
-            <input type="text" name="nome" value="${bm.nome}">
+            <input type="text" name="nome" value="${escapeHtml(bm.nome)}">
           </label>
           <div class="form-actions campo-full"><button type="submit" class="btn btn-secundario">Salvar Nome</button></div>
         </form>

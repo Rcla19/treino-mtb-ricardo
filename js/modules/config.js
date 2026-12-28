@@ -2,6 +2,7 @@ import { listAthletes, createAthlete, setActiveAthlete } from '../core/athlete.j
 import { state } from '../core/state.js';
 import { exportarBackup, importarBackup } from './backup.js';
 import { gerarRelatorio } from './relatorio.js';
+import { escapeHtml } from '../core/utils.js';
 
 function getWhiteLabel() {
   return JSON.parse(localStorage.getItem('whiteLabelConfig') || '{}');
@@ -25,8 +26,8 @@ export async function render(container) {
           <tbody>
             ${athletes.map((a) => `
               <tr>
-                <td>${a.nome}</td>
-                <td>${a.objetivoTitulo || '—'}</td>
+                <td>${escapeHtml(a.nome)}</td>
+                <td>${escapeHtml(a.objetivoTitulo || '—')}</td>
                 <td><button class="btn btn-secundario btn-selecionar-atleta" data-id="${a.id}" ${a.id === state.athleteId ? 'disabled' : ''}>
                   ${a.id === state.athleteId ? 'Ativo' : 'Selecionar'}</button></td>
               </tr>`).join('')}
@@ -41,8 +42,8 @@ export async function render(container) {
       <div class="card">
         <h2>Identidade do Relatório (White-Label)</h2>
         <form id="form-white-label" class="form-grid">
-          <label class="campo"><span>Nome do Treinador</span><input type="text" name="nomeTreinador" value="${wl.nomeTreinador || ''}"></label>
-          <label class="campo"><span>CREF</span><input type="text" name="cref" value="${wl.cref || ''}"></label>
+          <label class="campo"><span>Nome do Treinador</span><input type="text" name="nomeTreinador" value="${escapeHtml(wl.nomeTreinador || '')}"></label>
+          <label class="campo"><span>CREF</span><input type="text" name="cref" value="${escapeHtml(wl.cref || '')}"></label>
           <div class="form-actions campo-full"><button type="submit" class="btn btn-secundario">Salvar</button></div>
         </form>
         <button id="btn-gerar-relatorio" class="btn btn-primary">Gerar Relatório Resumo (PDF/Impressão)</button>

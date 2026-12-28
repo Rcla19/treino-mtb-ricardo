@@ -1,6 +1,6 @@
 import { dbGetAllByIndex, dbPut } from '../core/db.js';
 import { state } from '../core/state.js';
-import { formatDateBR, numeroBR } from '../core/utils.js';
+import { formatDateBR, numeroBR, escapeHtml } from '../core/utils.js';
 import { aplicarDeduplicacao } from './dedup.js';
 
 const CFG_KEY = 'stravaConfig';
@@ -151,9 +151,9 @@ export async function render(container) {
       <div class="card">
         <h2>Configuração (API v3 OAuth)</h2>
         <form id="form-strava-config" class="form-grid">
-          <label class="campo"><span>Client ID</span><input type="text" name="clientId" value="${cfg.clientId || ''}"></label>
-          <label class="campo"><span>Redirect URI</span><input type="text" name="redirectUri" value="${cfg.redirectUri || location.origin + location.pathname}"></label>
-          <label class="campo campo-full"><span>URL do proxy (troca de token — ver api/strava-proxy.js)</span><input type="text" name="proxyUrl" value="${cfg.proxyUrl || ''}"></label>
+          <label class="campo"><span>Client ID</span><input type="text" name="clientId" value="${escapeHtml(cfg.clientId || '')}"></label>
+          <label class="campo"><span>Redirect URI</span><input type="text" name="redirectUri" value="${escapeHtml(cfg.redirectUri || location.origin + location.pathname)}"></label>
+          <label class="campo campo-full"><span>URL do proxy (troca de token — ver api/strava-proxy.js)</span><input type="text" name="proxyUrl" value="${escapeHtml(cfg.proxyUrl || '')}"></label>
           <div class="form-actions campo-full">
             <button type="submit" class="btn btn-secundario">Salvar Configuração</button>
           </div>
@@ -190,7 +190,7 @@ export async function render(container) {
     return `
       <tr class="${a.statusDedup === 'duplicata' ? 'linha-duplicata' : ''}">
         <td>${a.inicio ? formatDateBR(a.inicio.slice(0, 10)) : '—'}</td>
-        <td>${a.tipo || '—'}</td>
+        <td>${escapeHtml(a.tipo || '—')}</td>
         <td>${numeroBR(a.distancia, 1)}</td>
         <td>${numeroBR(a.duracao, 0)} min</td>
         <td>${a.altimetria ?? '—'} m</td>

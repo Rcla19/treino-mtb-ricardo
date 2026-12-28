@@ -3,7 +3,7 @@ import { state } from '../core/state.js';
 import { listAthletes } from '../core/athlete.js';
 import { obterPlano } from './periodizacao.js';
 import { seloValidade } from './anamnese.js';
-import { numeroBR, contagemRegressiva, formatDateBR, numeroSemanaDoPrograma, todayISO } from '../core/utils.js';
+import { numeroBR, contagemRegressiva, formatDateBR, numeroSemanaDoPrograma, todayISO, escapeHtml } from '../core/utils.js';
 import * as chartAdherence from '../charts/chartAdherence.js';
 import * as chartWeight from '../charts/chartWeight.js';
 import * as chartZones from '../charts/chartZones.js';
@@ -116,7 +116,7 @@ export async function render(container) {
       const corAderencia = k.aderenciaGeral >= 90 ? 'verde' : k.aderenciaGeral >= 70 ? 'amarelo' : 'vermelho';
       return `
         <tr>
-          <td>${a.nome}</td>
+          <td>${escapeHtml(a.nome)}</td>
           <td><span class="selo selo-${corAderencia}">${numeroBR(k.aderenciaGeral, 0)}%</span></td>
           <td>${numeroBR(k.pesoAtual, 1)} / ${numeroBR(k.pesoMeta, 1)} kg</td>
           <td><span class="selo selo-${selo.cor}">${selo.texto}</span></td>
